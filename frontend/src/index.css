@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  background: #0f1117;
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* React Flow dark overrides */
+.react-flow__background { background: #0f1117; }
+.react-flow__controls button { background: #161b27; border-color: #1e2535; color: #94a3b8; }
+.react-flow__controls button:hover { background: #1e2535; }
+.react-flow__minimap { background: #161b27; }
+.react-flow__edge-path { stroke: #6366f1; }
+.react-flow__handle { background: #6366f1; border-color: #4f46e5; width: 10px; height: 10px; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f1117; }
+::-webkit-scrollbar-thumb { background: #1e2535; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2d3748; }
+
+/* Log colors */
+.log-info    { color: #94a3b8; }
+.log-warning { color: #f59e0b; }
+.log-error   { color: #ef4444; }
+.log-tool_call { color: #a78bfa; }
+.log-agent_msg { color: #34d399; }
+
+/* Status pills */
+.status-pending  { @apply bg-slate-800 text-slate-300; }
+.status-running  { @apply bg-indigo-900 text-indigo-300; }
+.status-success  { @apply bg-emerald-900 text-emerald-300; }
+.status-failed   { @apply bg-red-900 text-red-300; }
+.status-cancelled { @apply bg-slate-800 text-slate-400; }
+
+/* Input base */
+.input {
+  @apply w-full bg-surface border border-border rounded-lg px-3 py-2 text-sm text-slate-200
+         focus:outline-none focus:border-accent placeholder:text-slate-600;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer;
+}
+.btn-primary {
+  @apply btn bg-accent hover:bg-accent-dim text-white;
+}
+.btn-ghost {
+  @apply btn bg-transparent hover:bg-border text-slate-400 hover:text-slate-200;
+}
+.btn-danger {
+  @apply btn bg-red-900/40 hover:bg-red-900/70 text-red-400;
+}
